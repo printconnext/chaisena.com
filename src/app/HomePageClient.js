@@ -153,7 +153,7 @@ export default function HomePageClient({ initialListings = [], initialSettings =
           <img
             className="bg"
             src={settings.hero_banner}
-            alt="ภาพบรรยากาศที่ดินริมทะเลและอสังหาริมทรัพย์คัดพิเศษ"
+            alt="ภาพวิวภูเขาและแสงอาทิตย์ยามเช้า อสังหาริมทรัพย์คัดพิเศษ"
           />
           <div className="wrap">
             <p className="eyebrow" style={{ color: "var(--brass-soft)" }}>

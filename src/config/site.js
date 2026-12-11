@@ -14,8 +14,7 @@ export const SITE_CONFIG = {
   description:
     "ที่ปรึกษาและนายหน้าอสังหาริมทรัพย์มืออาชีพ คัดสรรที่ดินทำเลศักยภาพ ที่ดินริมทะเล พูลวิลล่า บ้านพักตากอากาศ และที่ดินเพื่อการลงทุน ตรวจสอบโฉนดชัดเจน ดูแลครบทุกขั้นตอนจนถึงวันโอนกรรมสิทธิ์",
   defaultSettings: {
-    hero_banner:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=85&w=1920",
+    hero_banner: "/hero-banner.webp",
     hero_eyebrow: "ที่ปรึกษาและนายหน้าอสังหาริมทรัพย์ · ซื้อ–ขาย–ฝากขายครบวงจร",
     hero_title: "คัดสรรที่ดินและอสังหาฯ<br /><em>ตรวจโฉนดจริง</em>ทุกแปลง",
     hero_subtitle:

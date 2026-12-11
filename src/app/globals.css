@@ -260,8 +260,9 @@ h2 {
 .brand-text b {
   font-family: var(--f-display), Georgia, serif;
   font-weight: 600;
-  font-size: 1.32rem;
+  font-size: 1.28rem;
   letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .brand-text b span {
@@ -279,15 +280,16 @@ h2 {
 .nav {
   display: flex;
   align-items: center;
-  gap: 26px;
-  font-size: 0.94rem;
+  gap: 20px;
+  font-size: 0.9rem;
 }
 
 .nav a {
   text-decoration: none;
-  opacity: 0.86;
+  opacity: 0.88;
   padding-block: 4px;
   position: relative;
+  white-space: nowrap;
   transition: opacity 0.2s ease;
 }
 
@@ -329,7 +331,7 @@ h2 {
   font-size: 0.9rem;
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   .nav,
   .head-actions {
     display: none;
@@ -367,7 +369,7 @@ h2 {
   display: none;
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   .nav.open .mobile-nav-ctas {
     display: grid;
     grid-template-columns: 1fr 1fr;
