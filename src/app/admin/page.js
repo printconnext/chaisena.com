@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { supabase, isSupabaseConfigured } from "@/utils/supabase";
+import { supabase, isSupabaseConfigured, LISTINGS_TABLE, SETTINGS_TABLE } from "@/utils/supabase";
 import { SITE_CONFIG } from "@/config/site";
 import { TYPE_OPTIONS, LISTINGS } from "@/utils/helpers";
 
@@ -81,7 +81,7 @@ export default function AdminPage() {
   }, []);
 
   async function fetchSettings() {
-    const { data } = await supabase.from("settings").select("*");
+    const { data } = await supabase.from(SETTINGS_TABLE).select("*");
     if (data) {
       const s = Object.fromEntries(data.map((x) => [x.key, x.value]));
       if (s.hero_banner) setHeroBanner(s.hero_banner);
@@ -109,7 +109,7 @@ export default function AdminPage() {
 
   async function fetchListings() {
     const { data, error } = await supabase
-      .from("listings")
+      .from(LISTINGS_TABLE)
       .select("*")
       .order("id", { ascending: false });
     if (!error && data) {
@@ -129,7 +129,7 @@ export default function AdminPage() {
       let imgUrl = heroBanner;
       if (bannerFile) {
         const fileExt = bannerFile.name.split(".").pop();
-        const fileName = `banner/${Date.now()}.${fileExt}`;
+        const fileName = `chaisena/banner/${Date.now()}.${fileExt}`;
         const { error: uploadError } = await supabase.storage
           .from("property-images")
           .upload(fileName, bannerFile);
@@ -141,7 +141,7 @@ export default function AdminPage() {
       let wImgUrl = whyImg;
       if (whyFile) {
         const fileExt = whyFile.name.split(".").pop();
-        const fileName = `banner/${Date.now()}_why.${fileExt}`;
+        const fileName = `chaisena/banner/${Date.now()}_why.${fileExt}`;
         const { error: uploadError } = await supabase.storage
           .from("property-images")
           .upload(fileName, whyFile);
@@ -169,17 +169,17 @@ export default function AdminPage() {
       for (const item of updates) {
         if (!item.value && (item.key === "hero_banner" || item.key === "why_img")) continue;
         const { error } = await supabase
-          .from("settings")
+          .from(SETTINGS_TABLE)
           .upsert({ key: item.key, value: item.value }, { onConflict: "key" });
         if (error) {
           const { data: existing } = await supabase
-            .from("settings")
+            .from(SETTINGS_TABLE)
             .select("*")
             .eq("key", item.key);
           if (existing && existing.length > 0) {
-            await supabase.from("settings").update({ value: item.value }).eq("key", item.key);
+            await supabase.from(SETTINGS_TABLE).update({ value: item.value }).eq("key", item.key);
           } else {
-            await supabase.from("settings").insert([{ key: item.key, value: item.value }]);
+            await supabase.from(SETTINGS_TABLE).insert([{ key: item.key, value: item.value }]);
           }
         }
       }
@@ -250,7 +250,7 @@ export default function AdminPage() {
       return;
     }
     if (confirm("คุณแน่ใจหรือไม่ว่าต้องการลบประกาศนี้? (ไม่สามารถกู้คืนได้)")) {
-      await supabase.from("listings").delete().eq("id", id);
+      await supabase.from(LISTINGS_TABLE).delete().eq("id", id);
       alert("ลบประกาศเรียบร้อยแล้ว");
       fetchListings();
       if (form.id === id) handleCreateNew();
@@ -262,7 +262,7 @@ export default function AdminPage() {
     if (!confirm("ต้องการลบข้อความนี้ใช่หรือไม่?")) return;
     const nextInbox = inbox.filter((m) => m.id !== msgId);
     await supabase
-      .from("settings")
+      .from(SETTINGS_TABLE)
       .upsert({ key: "inbox", value: JSON.stringify(nextInbox) }, { onConflict: "key" });
     setInbox(nextInbox);
   }
@@ -281,7 +281,7 @@ export default function AdminPage() {
     try {
       if (imageFile) {
         const fileExt = imageFile.name.split(".").pop();
-        const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+        const fileName = `chaisena/${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
         const { error: uploadError } = await supabase.storage
           .from("property-images")
           .upload(fileName, imageFile);
@@ -296,7 +296,7 @@ export default function AdminPage() {
         for (let i = 0; i < maxFiles; i++) {
           const file = galleryFiles[i];
           const fileExt = file.name.split(".").pop();
-          const fileName = `gallery/${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+          const fileName = `chaisena/gallery/${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
           const { error: uploadError } = await supabase.storage
             .from("property-images")
             .upload(fileName, file);
@@ -329,11 +329,11 @@ export default function AdminPage() {
       };
 
       if (mode === "edit") {
-        const { error } = await supabase.from("listings").update(payload).eq("id", form.id);
+        const { error } = await supabase.from(LISTINGS_TABLE).update(payload).eq("id", form.id);
         if (error) throw error;
         alert("อัปเดตข้อมูลเรียบร้อยแล้ว!");
       } else {
-        const { error } = await supabase.from("listings").insert([payload]);
+        const { error } = await supabase.from(LISTINGS_TABLE).insert([payload]);
         if (error) throw error;
         alert("เพิ่มประกาศทรัพย์ใหม่เรียบร้อยแล้ว!");
       }

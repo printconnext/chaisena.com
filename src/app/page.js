@@ -1,4 +1,4 @@
-import { supabase, isSupabaseConfigured } from "@/utils/supabase";
+import { supabase, isSupabaseConfigured, LISTINGS_TABLE, SETTINGS_TABLE } from "@/utils/supabase";
 import { LISTINGS } from "@/utils/helpers";
 import { SITE_CONFIG } from "@/config/site";
 import HomePageClient from "./HomePageClient";
@@ -12,8 +12,8 @@ export default async function Page() {
   if (isSupabaseConfigured) {
     try {
       const [{ data: listData }, { data: setArr }] = await Promise.all([
-        supabase.from("listings").select("*").order("id", { ascending: false }),
-        supabase.from("settings").select("*"),
+        supabase.from(LISTINGS_TABLE).select("*").order("id", { ascending: false }),
+        supabase.from(SETTINGS_TABLE).select("*"),
       ]);
 
       if (listData && listData.length > 0) {

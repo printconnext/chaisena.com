@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { supabase, isSupabaseConfigured } from "@/utils/supabase";
+import { supabase, isSupabaseConfigured, SETTINGS_TABLE } from "@/utils/supabase";
 import { SITE_CONFIG, getLineInquiryUrl } from "@/config/site";
 import {
   PLACE_NOTE,
@@ -94,7 +94,7 @@ export default function HomePageClient({ initialListings = [], initialSettings =
     try {
       if (isSupabaseConfigured) {
         const { data: existing } = await supabase
-          .from("settings")
+          .from(SETTINGS_TABLE)
           .select("value")
           .eq("key", "inbox")
           .single();
@@ -111,12 +111,12 @@ export default function HomePageClient({ initialListings = [], initialSettings =
 
         if (existing) {
           await supabase
-            .from("settings")
+            .from(SETTINGS_TABLE)
             .update({ value: JSON.stringify(inbox) })
             .eq("key", "inbox");
         } else {
           await supabase
-            .from("settings")
+            .from(SETTINGS_TABLE)
             .insert([{ key: "inbox", value: JSON.stringify(inbox) }]);
         }
       }

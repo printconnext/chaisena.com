@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { supabase, isSupabaseConfigured } from "@/utils/supabase";
+import { supabase, isSupabaseConfigured, LISTINGS_TABLE, SETTINGS_TABLE } from "@/utils/supabase";
 import { SITE_CONFIG, getLineInquiryUrl } from "@/config/site";
 import {
   LISTINGS,
@@ -42,7 +42,7 @@ export default function PropertyPage() {
       try {
         if (isSupabaseConfigured) {
           const { data, error } = await supabase
-            .from("listings")
+            .from(LISTINGS_TABLE)
             .select("*")
             .eq("id", id)
             .single();
@@ -51,7 +51,7 @@ export default function PropertyPage() {
             setActiveImg(data.img);
 
             const { data: related } = await supabase
-              .from("listings")
+              .from(LISTINGS_TABLE)
               .select("*")
               .neq("id", id)
               .limit(3);
@@ -99,7 +99,7 @@ export default function PropertyPage() {
     try {
       if (isSupabaseConfigured) {
         const { data } = await supabase
-          .from("settings")
+          .from(SETTINGS_TABLE)
           .select("value")
           .eq("key", "inbox")
           .single();
@@ -116,12 +116,12 @@ export default function PropertyPage() {
 
         if (data) {
           await supabase
-            .from("settings")
+            .from(SETTINGS_TABLE)
             .update({ value: JSON.stringify(inbox) })
             .eq("key", "inbox");
         } else {
           await supabase
-            .from("settings")
+            .from(SETTINGS_TABLE)
             .insert([{ key: "inbox", value: JSON.stringify(inbox) }]);
         }
       }

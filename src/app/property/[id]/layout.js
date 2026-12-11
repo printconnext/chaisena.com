@@ -1,4 +1,4 @@
-import { supabase, isSupabaseConfigured } from "@/utils/supabase";
+import { supabase, isSupabaseConfigured, LISTINGS_TABLE } from "@/utils/supabase";
 import { LISTINGS, getTypeDisplay } from "@/utils/helpers";
 import { SITE_CONFIG } from "@/config/site";
 
@@ -8,7 +8,7 @@ export async function generateMetadata({ params }) {
 
   if (isSupabaseConfigured) {
     try {
-      const { data } = await supabase.from("listings").select("*").eq("id", id).single();
+      const { data } = await supabase.from(LISTINGS_TABLE).select("*").eq("id", id).single();
       if (data) property = data;
     } catch {
       // Fallback to local listings
